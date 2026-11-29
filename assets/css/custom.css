@@ -1,0 +1,674 @@
+/* Custom typography styles */
+:root {
+  --default-font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --heading-font: Georgia, "Times New Roman", serif;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #cfefff;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #f4fbff;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  font-weight: 750;
+  line-height: 1.12;
+  color: #9bdcff;
+}
+
+h3 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #b7e3f9;
+}
+
+h4 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #70c6ed;
+}
+
+h5 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #70c6ed;
+}
+
+h6 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #70c6ed;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+p {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 1.075rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #d3e5ed;
+  letter-spacing: 0.012em;
+}
+
+/* Keep the custom sizes and weights over component-specific template rules. */
+body h1 {
+  font-size: clamp(2.75rem, 5vw, 4.25rem) !important;
+  font-weight: 800 !important;
+  color: #f4fbff !important;
+}
+
+body h2 {
+  font-size: clamp(2.1rem, 4vw, 3.15rem) !important;
+  font-weight: 750 !important;
+  color: #9bdcff !important;
+}
+
+body h3 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem) !important;
+  font-weight: 700 !important;
+  color: #b7e3f9 !important;
+}
+
+body h4 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+  font-weight: 700 !important;
+  color: #70c6ed !important;
+}
+
+body h5 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #70c6ed !important;
+}
+
+body h6 {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: #70c6ed !important;
+}
+
+/* Custom links */
+a,
+a:visited {
+  color: #ffd166 !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(255, 209, 102, 0.55);
+  text-underline-offset: 0.28em;
+  transition: color 180ms ease, text-decoration-color 180ms ease,
+    background-color 180ms ease, transform 180ms ease;
+}
+
+a:hover,
+a:focus {
+  color: #ffffff !important;
+  text-decoration-color: #ffd166;
+  background-color: rgba(255, 209, 102, 0.12);
+  text-decoration-thickness: 3px;
+  outline: none;
+}
+
+a:active {
+  color: #101a20 !important;
+  background-color: #ffd166;
+  text-decoration-color: #101a20;
+  transform: translateY(1px);
+}
+
+a:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 4px;
+}
+
+.navmenu a,
+.navmenu a:visited,
+.navmenu a:hover,
+.navmenu a:focus,
+.navmenu a:active {
+  color: var(--nav-color) !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  text-decoration-thickness: initial;
+  transform: none;
+  outline: none;
+}
+
+.navmenu a:hover,
+.navmenu a:focus {
+  color: var(--nav-hover-color) !important;
+}
+
+.navmenu a:before {
+  display: none !important;
+}
+
+/* About, Resume, and Portfolio spacing */
+.about.section,
+.resume.section,
+.portfolio.section {
+  padding: 88px 0 96px;
+}
+
+.about .section-title,
+.resume .section-title,
+.portfolio .section-title {
+  padding-bottom: 44px;
+  margin-bottom: 0;
+}
+
+.about .intro-content {
+  padding: 30px 34px;
+  border: 1px solid rgba(112, 198, 237, 0.38);
+  border-left: 6px solid #70c6ed;
+  border-radius: 18px;
+  background: rgba(20, 31, 38, 0.78);
+  box-shadow: 12px 12px 0 rgba(112, 198, 237, 0.10),
+    0 18px 38px rgba(0, 0, 0, 0.22);
+}
+
+.about .profile-figure {
+  padding: 18px;
+  border: 1px solid rgba(155, 220, 255, 0.30);
+  border-radius: 24px;
+  background: rgba(112, 198, 237, 0.07);
+  box-shadow: 10px 10px 0 rgba(155, 220, 255, 0.10);
+}
+
+.about .profile-photo {
+  border-radius: 16px;
+  border: 3px solid #70c6ed;
+}
+
+.resume .resume-item {
+  margin: 0 10px 36px;
+  padding: 28px 28px 8px;
+  border: 1px solid rgba(112, 198, 237, 0.28);
+  border-radius: 18px;
+  background: rgba(20, 31, 38, 0.72);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.20);
+}
+
+.resume .resume-item .resume-title {
+  margin: 0 0 22px;
+  padding: 0 0 18px 12px;
+  border-left: 5px solid #70c6ed;
+  border-bottom: 1px solid rgba(112, 198, 237, 0.20);
+}
+
+.resume .resume-item .resume-title::after {
+  display: none;
+}
+
+.resume .resume-item .resume-content {
+  margin: 0;
+  padding: 4px 0 0 22px;
+  border-left: 2px solid rgba(112, 198, 237, 0.38);
+}
+
+.resume .resume-item article {
+  margin: 0 0 24px;
+  padding: 18px 20px;
+  border: 1px solid rgba(211, 229, 237, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: 6px 6px 0 rgba(112, 198, 237, 0.08);
+}
+
+.resume .resume-item article:last-child {
+  margin-bottom: 16px;
+}
+
+.resume .resume-item article::before {
+  left: -29px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #70c6ed;
+  background: #101a20;
+}
+
+.portfolio .row {
+  margin-inline: -10px;
+  row-gap: 30px;
+}
+
+.portfolio .row > [class*="col-"] {
+  padding-inline: 10px;
+}
+
+.portfolio .card,
+.portfolio .portfolio-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(155, 220, 255, 0.28) !important;
+  border-radius: 18px !important;
+  background: #141f26;
+  box-shadow: 10px 10px 0 rgba(112, 198, 237, 0.10),
+    0 18px 38px rgba(0, 0, 0, 0.24);
+  transition: transform 220ms ease, box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.portfolio .card:hover,
+.portfolio .portfolio-card:hover {
+  transform: translateY(-8px);
+  border-color: #70c6ed !important;
+  box-shadow: 14px 14px 0 rgba(112, 198, 237, 0.13),
+    0 22px 42px rgba(0, 0, 0, 0.28);
+}
+
+.portfolio .card-img-top {
+  border-bottom: 1px solid rgba(155, 220, 255, 0.20);
+}
+
+.portfolio .card-body,
+.portfolio .portfolio-card .portfolio-info {
+  padding: 24px 26px 28px;
+}
+
+.portfolio .card-title,
+.portfolio .portfolio-card .portfolio-info h4 {
+  margin-bottom: 12px;
+}
+
+.portfolio .card-text,
+.portfolio .portfolio-card .portfolio-info p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+  .about.section,
+  .resume.section,
+  .portfolio.section {
+    padding: 68px 0 76px;
+  }
+
+  .about .intro-content {
+    margin-bottom: 18px;
+  }
+
+  .resume .resume-item {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .about.section,
+  .resume.section,
+  .portfolio.section {
+    padding: 52px 0 60px;
+  }
+
+  .about .intro-content,
+  .resume .resume-item {
+    padding-inline: 18px;
+  }
+
+  .resume .resume-item article {
+    padding-inline: 14px;
+  }
+}
+
+/* Custom buttons */
+.btn,
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"] {
+  min-height: 44px;
+  padding: 0.72rem 1.35rem !important;
+  border: 2px solid #ffd166 !important;
+  border-radius: 0.35rem !important;
+  background: #ffd166 !important;
+  color: #101a20 !important;
+  box-shadow: 5px 5px 0 #0b1419, 7px 7px 0 rgba(255, 209, 102, 0.45);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  transition: transform 160ms ease, box-shadow 160ms ease,
+    background-color 160ms ease, color 160ms ease;
+}
+
+.btn:hover,
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+[role="button"]:hover {
+  background: #101a20 !important;
+  color: #ffd166 !important;
+  box-shadow: 3px 3px 0 #0b1419, 5px 5px 0 rgba(255, 209, 102, 0.45);
+  transform: translate(2px, 2px);
+  text-decoration: none !important;
+}
+
+.btn:active,
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+[role="button"]:active {
+  background: #e6b800 !important;
+  color: #101a20 !important;
+  box-shadow: none;
+  transform: translate(7px, 7px);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Laboratory Work 9: selected component styles */
+
+/* 1. Skill progress bars */
+.skills .skill-box .progress {
+  height: 14px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 2px solid #70c6ed;
+  border-radius: 4px;
+  background: #0b1419;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55),
+    5px 5px 0 rgba(112, 198, 237, 0.12);
+  transform: skewX(-8deg);
+}
+
+.skills .skill-box .progress .progress-bar {
+  height: 100%;
+  border-right: 3px solid #fff4c7;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18) 0,
+      rgba(255, 255, 255, 0.18) 5px,
+      transparent 5px,
+      transparent 10px
+    ),
+    linear-gradient(90deg, #ffd166, #70c6ed);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
+}
+
+/* 2. Back-to-top control */
+.scroll-top {
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #ffd166;
+  border-radius: 12px;
+  background: #101a20;
+  box-shadow: 7px 7px 0 #70c6ed,
+    0 12px 24px rgba(0, 0, 0, 0.38);
+  transform: rotate(45deg);
+  transition: transform 180ms ease, background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.scroll-top i {
+  font-size: 28px;
+  color: #ffd166;
+  transform: rotate(-45deg);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.scroll-top:hover {
+  border-color: #101a20;
+  background: #ffd166;
+  box-shadow: 4px 4px 0 #70c6ed,
+    0 8px 18px rgba(0, 0, 0, 0.32);
+  transform: rotate(45deg) translate(-3px, -3px);
+}
+
+.scroll-top:hover i {
+  color: #101a20;
+  transform: rotate(-45deg) translate(-1px, -1px);
+}
+
+.hero .hero-content h1 .highlight,
+.hero .hero-content h1 .highlight:hover,
+.hero .hero-content h1 .highlight:active {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+}
+
+.hero .hero-content h1 .highlight::after {
+  display: none;
+  content: none;
+}
+
+/* Custom ordered and unordered list styles */
+.main ul,
+.main ol {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.main ul > li,
+.main ol > li {
+  position: relative;
+  margin: 0.6rem 0;
+  padding: 0.75rem 1rem 0.75rem 3.25rem;
+  border: 1px solid rgba(112, 198, 237, 0.22);
+  border-radius: 10px;
+  background: rgba(20, 31, 38, 0.72);
+  line-height: 1.55;
+  box-shadow: 5px 5px 0 rgba(112, 198, 237, 0.07);
+}
+
+.main ul > li::before {
+  content: "";
+  position: absolute;
+  left: 1.15rem;
+  top: 1.12rem;
+  width: 13px;
+  height: 13px;
+  border: 3px solid #ffd166;
+  border-radius: 2px;
+  background: #101a20;
+  transform: rotate(45deg);
+  box-shadow: 3px 3px 0 rgba(112, 198, 237, 0.35);
+}
+
+.main ol {
+  counter-reset: custom-step;
+}
+
+.main ol > li {
+  counter-increment: custom-step;
+  padding-left: 4.25rem;
+  border-left: 4px solid #70c6ed;
+}
+
+.main ol > li::before {
+  content: counter(custom-step, decimal-leading-zero);
+  position: absolute;
+  left: 0.85rem;
+  top: 0.55rem;
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 2px solid #ffd166;
+  border-radius: 50%;
+  background: #101a20;
+  color: #ffd166;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 rgba(112, 198, 237, 0.30);
+}
+
+.main ul ul,
+.main ol ol,
+.main ul ol,
+.main ol ul {
+  margin: 0.8rem 0 0.2rem;
+  padding-left: 0.35rem;
+}
+
+.main ul ul > li,
+.main ol ul > li,
+.main ul ol > li,
+.main ol ol > li {
+  margin: 0.38rem 0;
+  padding: 0.42rem 0.7rem 0.42rem 2.25rem;
+  border: 0;
+  border-bottom: 1px dashed rgba(155, 220, 255, 0.42);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.92rem;
+  color: #b7e3f9;
+}
+
+.main ul ol,
+.main ol ol {
+  counter-reset: nested-custom-step;
+}
+
+.main ul ol > li,
+.main ol ol > li {
+  counter-increment: nested-custom-step;
+  padding-left: 2.25rem;
+  border-left: 0;
+}
+
+.main ul ol > li::before,
+.main ol ol > li::before {
+  content: counter(nested-custom-step, lower-alpha) ".";
+  left: 0.65rem;
+  top: 0.38rem;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #ffd166;
+  box-shadow: none;
+  font-size: 0.85rem;
+}
+
+/* Custom table styles */
+.main table {
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 2px solid #70c6ed;
+  border-radius: 14px;
+  background: #141f26;
+  color: #d3e5ed;
+  box-shadow: 8px 8px 0 rgba(112, 198, 237, 0.10),
+    0 16px 34px rgba(0, 0, 0, 0.22);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.main table thead,
+.main table thead.table-dark {
+  background: #ffd166;
+  color: #101a20;
+  border-bottom: 3px solid #70c6ed;
+}
+
+.main table thead th {
+  padding: 1.1rem 1.25rem;
+  border: 0;
+  border-right: 1px solid rgba(16, 26, 32, 0.20);
+  background: transparent;
+  color: #101a20;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.main table thead th:last-child {
+  border-right: 0;
+}
+
+.main table tbody tr {
+  background: rgba(20, 31, 38, 0.92);
+  transition: background-color 180ms ease, color 180ms ease,
+    transform 180ms ease;
+}
+
+.main table tbody tr:nth-child(even) {
+  background: rgba(112, 198, 237, 0.10);
+}
+
+.main table tbody tr:hover {
+  background: rgba(255, 209, 102, 0.16);
+  color: #fff4c7;
+}
+
+.main table th,
+.main table td {
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-right: 1px solid rgba(155, 220, 255, 0.16);
+  border-bottom: 1px solid rgba(155, 220, 255, 0.16);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.main table th:last-child,
+.main table td:last-child {
+  border-right: 0;
+}
+
+.main table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.main ul ul > li::before,
+.main ol ul > li::before {
+  content: "-";
+  left: 0.55rem;
+  top: 0.28rem;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #ffd166;
+  font-size: 1.15rem;
+  font-weight: 800;
+  transform: none;
+  box-shadow: none;
+}
