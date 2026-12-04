@@ -849,9 +849,9 @@ input[type="submit"]:focus-visible,
 
 .skill-xp-list li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin: 0 !important;
   padding: 12px 0 !important;
   border: 0 !important;
@@ -861,6 +861,39 @@ input[type="submit"]:focus-visible,
   box-shadow: none !important;
   color: #d3e5ed;
   line-height: 1.4;
+}
+
+.skill-xp-list .skill-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-xp-list .status {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border: 1px solid rgba(155, 220, 255, 0.4);
+  border-radius: 999px;
+  color: #b7e3f9;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.progress-category.completed .status {
+  border-color: rgba(117, 214, 160, 0.55);
+  background: rgba(117, 214, 160, 0.1);
+  color: #9ce8b9;
+}
+
+.progress-category.in-progress .status {
+  border-color: rgba(255, 209, 102, 0.55);
+  background: rgba(255, 209, 102, 0.1);
+  color: #ffe09a;
+}
+
+.progress-category.planned .status {
+  background: rgba(155, 220, 255, 0.1);
 }
 
 .skill-xp-list li::before {
