@@ -42,6 +42,7 @@
   </header>
 
   <main class="main">
+    <!-- ===== LAB 10, TASK 1: Learning progress section (linked in the nav menu) ===== -->
     <section id="learning-progress" class="learning-progress section">
       <div class="container section-title">
         <h2>Learning Progress</h2>
@@ -49,12 +50,15 @@
       </div>
 
       <div class="container">
+        <!-- Overview box: Tasks 3, 4 and 5 side by side (CSS Grid) -->
         <div class="progress-overview">
+          <!-- TASK 3: XP, level and rank -->
           <div class="progress-rank">
             <span class="progress-eyebrow">Current rank</span>
             <h3>Level 3 <span>Specialist</span></h3>
-            <p>Level 3 covers 150–299 earned XP. Earn 110 more XP to reach Level 4.</p>
+            <p>Level 3 covers 150&ndash;299 earned XP. Earn 110 more XP to reach Level 4.</p>
           </div>
+          <!-- TASK 4: XP progress bar (the fill width = 190 / 300 XP) -->
           <div class="progress-xp">
             <div class="xp-label">
               <span>Earned XP</span>
@@ -65,14 +69,17 @@
             </div>
             <p>190 / 300 XP <span>·</span> 110 XP to Level 4</p>
           </div>
+          <!-- TASK 5: Statistics (total skills, completed, completion %) -->
           <div class="progress-stats" aria-label="Learning statistics">
             <div><strong>8</strong><span>Skills</span></div>
             <div><strong>3</strong><span>Completed</span></div>
-            <div><strong>37.5%</strong><span>% Completed</span></div>
+            <div><strong>37.5%</strong><span>Completion rate</span></div>
           </div>
         </div>
 
+        <!-- TASK 2: Skill Kanban board - 3 categories, 8 skill cards, 420 XP in total -->
         <div class="row g-4 progress-categories">
+          <!-- Category 1: Planned -->
           <div class="col-lg-4">
             <article class="progress-category planned">
               <div class="category-heading">
@@ -87,6 +94,7 @@
             </article>
           </div>
 
+          <!-- Category 2: In Progress -->
           <div class="col-lg-4">
             <article class="progress-category in-progress">
               <div class="category-heading">
@@ -102,6 +110,7 @@
             </article>
           </div>
 
+          <!-- Category 3: Completed -->
           <div class="col-lg-4">
             <article class="progress-category completed">
               <div class="category-heading">
