@@ -42,7 +42,7 @@
   </header>
 
   <main class="main">
-    <!-- ===== LAB 10, TASK 1: Learning progress section (linked in the nav menu) ===== -->
+    <!-- LW10 Task 1: progress section -->
     <section id="learning-progress" class="learning-progress section">
       <div class="container section-title">
         <h2>Learning Progress</h2>
@@ -50,79 +50,64 @@
       </div>
 
       <div class="container">
-        <!-- Overview box: Tasks 3, 4 and 5 side by side (CSS Grid) -->
         <div class="progress-overview">
-          <!-- TASK 3: XP, level and rank -->
+          <!-- Task 3: level and rank -->
           <div class="progress-rank">
             <span class="progress-eyebrow">Current rank</span>
-            <h3>Level 3 <span>Specialist</span></h3>
-            <p>Level 3 covers 150&ndash;299 earned XP. Earn 110 more XP to reach Level 4.</p>
+            <h3><span id="level-text">Level 3</span> <span id="rank-text" class="rank-name">Specialist</span></h3>
+            <p id="level-description">Level 3 covers 150&ndash;299 earned XP. Earn 110 more XP to reach Level 4.</p>
           </div>
-          <!-- TASK 4: XP progress bar (the fill width = 190 / 300 XP) -->
+          <!-- Task 4: XP progress bar -->
           <div class="progress-xp">
             <div class="xp-label">
               <span>Earned XP</span>
-              <strong>190 <small>XP</small></strong>
+              <strong><span id="total-xp">190</span> <small>XP</small></strong>
             </div>
-            <div class="xp-track" role="progressbar" aria-label="Progress toward Level 4" aria-valuemin="0" aria-valuemax="300" aria-valuenow="190">
-              <span style="width: 63.33%"></span>
+            <div class="xp-track" id="xp-track" role="progressbar" aria-label="Progress toward the next level" aria-valuemin="150" aria-valuemax="300" aria-valuenow="190">
+              <span id="xp-fill" style="width: 26.67%"></span>
             </div>
-            <p>190 / 300 XP <span>·</span> 110 XP to Level 4</p>
+            <p id="xp-next-level">40 / 150 XP in Level 3 &middot; 110 XP to Level 4</p>
           </div>
-          <!-- TASK 5: Statistics (total skills, completed, completion %) -->
+          <!-- Task 5: statistics -->
           <div class="progress-stats" aria-label="Learning statistics">
-            <div><strong>8</strong><span>Skills</span></div>
-            <div><strong>3</strong><span>Completed</span></div>
-            <div><strong>37.5%</strong><span>Completion rate</span></div>
+            <div><strong id="stat-total">8</strong><span>Skills</span></div>
+            <div><strong id="stat-completed">3</strong><span>Completed</span></div>
+            <div><strong id="stat-percent">37.5%</strong><span>Completion rate</span></div>
           </div>
         </div>
 
-        <!-- TASK 2: Skill Kanban board - 3 categories, 8 skill cards, 420 XP in total -->
+        <!-- Task 2: skill board (cards are created in custom.js) -->
         <div class="row g-4 progress-categories">
-          <!-- Category 1: Planned -->
           <div class="col-lg-4">
             <article class="progress-category planned">
               <div class="category-heading">
                 <h3><i class="bi bi-bookmark-star-fill" aria-hidden="true"></i> Planned</h3>
-                <span>2 skills</span>
+                <span class="category-count">0 skills</span>
               </div>
-              <ul class="skill-xp-list">
-                <li><span class="skill-name">SQL &amp; database design</span><span class="status">Planned</span><strong>40 XP</strong></li>
-                <li><span class="skill-name">CI/CD fundamentals</span><span class="status">Planned</span><strong>30 XP</strong></li>
-              </ul>
-              <p class="category-total">Potential XP <strong>70 XP</strong></p>
+              <ul class="skill-xp-list" data-status="Planned"></ul>
+              <p class="category-total">Potential XP <strong class="category-xp">0 XP</strong></p>
             </article>
           </div>
 
-          <!-- Category 2: In Progress -->
           <div class="col-lg-4">
             <article class="progress-category in-progress">
               <div class="category-heading">
                 <h3><i class="bi bi-arrow-repeat" aria-hidden="true"></i> In Progress</h3>
-                <span>3 skills</span>
+                <span class="category-count">0 skills</span>
               </div>
-              <ul class="skill-xp-list">
-                <li><span class="skill-name">Spring Boot</span><span class="status">In Progress</span><strong>70 XP</strong></li>
-                <li><span class="skill-name">REST API development</span><span class="status">In Progress</span><strong>50 XP</strong></li>
-                <li><span class="skill-name">Docker</span><span class="status">In Progress</span><strong>40 XP</strong></li>
-              </ul>
-              <p class="category-total">Potential XP <strong>160 XP</strong></p>
+              <ul class="skill-xp-list" data-status="In Progress"></ul>
+              <p class="category-total">Potential XP <strong class="category-xp">0 XP</strong></p>
             </article>
           </div>
 
-          <!-- Category 3: Completed -->
           <div class="col-lg-4">
             <article class="progress-category completed">
               <div class="category-heading">
                 <h3><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Completed</h3>
-                <span>3 skills</span>
+                <span class="category-count">0 skills</span>
               </div>
-              <ul class="skill-xp-list">
-                <li><span class="skill-name">Java fundamentals</span><span class="status">Completed</span><strong>80 XP</strong></li>
-                <li><span class="skill-name">HTML &amp; CSS</span><span class="status">Completed</span><strong>60 XP</strong></li>
-                <li><span class="skill-name">Git &amp; GitHub</span><span class="status">Completed</span><strong>50 XP</strong></li>
-              </ul>
-              <p class="category-total">Earned XP <strong>190 XP</strong></p>
+              <ul class="skill-xp-list" data-status="Completed"></ul>
+              <p class="category-total">Earned XP <strong class="category-xp">0 XP</strong></p>
             </article>
           </div>
         </div>
@@ -150,6 +135,7 @@
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 </body>
 
 </html>

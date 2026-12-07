@@ -127,35 +127,79 @@
               <h3>Get In Touch</h3>
               <p>Send a message and I will try to reply as soon as I can.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <form id="contact-form" novalidate data-aos="fade-up" data-aos-delay="200">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                    <label for="first-name" class="form-label">First name</label>
+                    <input type="text" id="first-name" name="firstName" class="form-control" autocomplete="given-name" placeholder="e.g. John" aria-describedby="first-name-error" required>
+                    <div class="invalid-feedback" id="first-name-error"></div>
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <div class="col-md-6">
+                    <label for="last-name" class="form-label">Last name</label>
+                    <input type="text" id="last-name" name="lastName" class="form-control" autocomplete="family-name" placeholder="e.g. Smith" aria-describedby="last-name-error" required>
+                    <div class="invalid-feedback" id="last-name-error"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" id="email" name="email" class="form-control" autocomplete="email" placeholder="name@example.com" aria-describedby="email-error" required>
+                    <div class="invalid-feedback" id="email-error"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" inputmode="numeric" maxlength="14" placeholder="+370 6xx xxxxx" aria-describedby="phone-error" required>
+                    <div class="invalid-feedback" id="phone-error"></div>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="text" id="address" name="address" class="form-control" autocomplete="street-address" placeholder="Street, city, country" aria-describedby="address-error" required>
+                    <div class="invalid-feedback" id="address-error"></div>
                   </div>
 
                   <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                    <fieldset class="rating-questions">
+                      <legend>Rate from 1 (lowest) to 10 (highest)</legend>
+                      <div class="row gy-3">
+
+                        <div class="col-md-4 rating-item">
+                          <label for="rating-design" class="form-label">How do you like the website design?</label>
+                          <input type="number" id="rating-design" name="ratingDesign" class="form-control" min="1" max="10" step="1" placeholder="1-10" aria-describedby="rating-design-error" required>
+                          <div class="invalid-feedback" id="rating-design-error"></div>
+                        </div>
+
+                        <div class="col-md-4 rating-item">
+                          <label for="rating-navigation" class="form-label">How easy was it to find information?</label>
+                          <input type="number" id="rating-navigation" name="ratingNavigation" class="form-control" min="1" max="10" step="1" placeholder="1-10" aria-describedby="rating-navigation-error" required>
+                          <div class="invalid-feedback" id="rating-navigation-error"></div>
+                        </div>
+
+                        <div class="col-md-4 rating-item">
+                          <label for="rating-portfolio" class="form-label">How interesting are my projects?</label>
+                          <input type="number" id="rating-portfolio" name="ratingPortfolio" class="form-control" min="1" max="10" step="1" placeholder="1-10" aria-describedby="rating-portfolio-error" required>
+                          <div class="invalid-feedback" id="rating-portfolio-error"></div>
+                        </div>
+
+                      </div>
+                    </fieldset>
                   </div>
 
-                  <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                    <button type="submit" class="btn">Send Message</button>
+                  <div class="col-12 form-buttons">
+                    <button type="submit" class="btn">Submit</button>
+                    <button type="button" id="clear-button" class="btn btn-clear">Clear</button>
                   </div>
 
                 </div>
               </form>
+
+              <div id="form-result" class="form-result" hidden>
+                <h4>Submitted data</h4>
+                <div id="form-result-list"></div>
+                <div id="form-result-average" class="form-result-average"></div>
+              </div>
 
             </div>
           </div>
@@ -199,7 +243,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
@@ -211,6 +254,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

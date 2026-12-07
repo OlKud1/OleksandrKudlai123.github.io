@@ -1,61 +1,26 @@
-/* ==========================================================================
-   custom.css — my own styles, loaded AFTER main.css (the template).
-   Because this file comes second, its rules win when both files style
-   the same thing.
+/* Custom styles (loaded after main.css) */
 
-   TABLE OF CONTENTS
-     1. Variables (fonts and colors)
-     2. Text: headings and paragraphs
-     3. Links
-     4. Page sections: About, Resume, Portfolio
-     5. Buttons
-     6. Skill bars and back-to-top button   (Laboratory Work 9)
-     7. Lists
-     8. Tables
-     9. Learning progress module          (Lab 10 mandatory, Tasks 1-6)
-    10. Animations                        (Lab 10 complementary, Tasks 1-2)
-    11. Reduced motion (accessibility)
-
-   QUICK CSS REMINDERS
-     - var(--name)    uses a value saved in section 1.
-     - !important     forces a rule to win over template rules. Use rarely.
-     - rgba(r, g, b, a)  a color plus transparency: a = 0 (invisible) to 1 (solid).
-     - @media (max-width: ...)  rules that apply only on smaller screens.
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. VARIABLES
-   Change a value here and it updates everywhere it is used.
-   ========================================================================== */
+/* 1. Variables */
 :root {
-  /* Fonts (these replace the template's fonts) */
+
   --default-font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
   --heading-font: Georgia, "Times New Roman", serif;
 
-  /* Main colors */
-  --color-gold: #ffd166;        /* links, buttons, highlights */
-  --color-sky-blue: #70c6ed;    /* borders and small headings */
-  --color-dark: #101a20;        /* dark backgrounds, text on gold */
-  --color-text: #d3e5ed;        /* normal body text */
+  --color-gold: #ffd166;
+  --color-sky-blue: #70c6ed;
+  --color-dark: #101a20;
+  --color-text: #d3e5ed;
 
-  /* Extra blues for headings */
-  --color-almost-white: #f4fbff; /* h1 */
-  --color-light-blue: #9bdcff;   /* h2 */
-  --color-pale-blue: #b7e3f9;    /* h3 and small labels */
+  --color-almost-white: #f4fbff;
+  --color-light-blue: #9bdcff;
+  --color-pale-blue: #b7e3f9;
 
-  /* Backgrounds and status colors */
-  --color-darkest: #0b1419;     /* inside of progress bars, button shadow */
-  --color-card: #141f26;        /* card and table backgrounds */
-  --color-green: #75d6a0;       /* "completed" status */
+  --color-darkest: #0b1419;
+  --color-card: #141f26;
+  --color-green: #75d6a0;
 }
 
-
-/* ==========================================================================
-   2. TEXT: HEADINGS AND PARAGRAPHS
-   ========================================================================== */
-
-/* Shared by every heading */
+/* 2. Typography */
 h1,
 h2,
 h3,
@@ -64,25 +29,17 @@ h5,
 h6 {
   font-family: var(--heading-font);
   letter-spacing: 0.02em;
-  text-wrap: balance; /* spreads words evenly when a heading wraps */
+  text-wrap: balance;
 }
 
 p {
   font-size: 1.075rem;
   font-weight: 400;
-  line-height: 1.8; /* space between lines, 1.8 x the font size */
+  line-height: 1.8;
   color: var(--color-text);
   letter-spacing: 0.012em;
 }
 
-/*
-  Each heading's own size and color.
-  "body h1" plus !important is needed because the template styles headings
-  inside specific components, and those rules would otherwise win.
-
-  clamp(MIN, PREFERRED, MAX) makes the text grow with the screen width
-  (5vw = 5% of the window width) but never smaller than MIN or bigger than MAX.
-*/
 body h1 {
   font-size: clamp(2.75rem, 5vw, 4.25rem) !important;
   font-weight: 800 !important;
@@ -105,7 +62,6 @@ body h3 {
   color: var(--color-pale-blue) !important;
 }
 
-/* h4, h5 and h6 share one color */
 body h4,
 body h5,
 body h6 {
@@ -132,29 +88,20 @@ body h6 {
   letter-spacing: 0.14em;
 }
 
-
-/* ==========================================================================
-   3. LINKS
-   A link has several states, styled in this order:
-     normal -> :hover (mouse over) -> :active (being clicked)
-     :focus-visible = selected with the keyboard (Tab key)
-   ========================================================================== */
-
-/* Normal link (and already-visited link) */
+/* 3. Links */
 a,
 a:visited {
   color: var(--color-gold) !important;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-decoration-color: rgba(255, 209, 102, 0.55); /* see-through gold */
-  text-underline-offset: 0.28em; /* gap between text and underline */
-  /* "transition" animates these properties smoothly over 180 ms */
+  text-decoration-color: rgba(255, 209, 102, 0.55);
+  text-underline-offset: 0.28em;
+
   transition: color 180ms ease, text-decoration-color 180ms ease,
     background-color 180ms ease, transform 180ms ease;
 }
 
-/* Mouse over the link */
 a:hover,
 a:focus {
   color: #ffffff !important;
@@ -164,23 +111,18 @@ a:focus {
   outline: none;
 }
 
-/* While the link is being clicked */
 a:active {
   color: var(--color-dark) !important;
   background-color: var(--color-gold);
   text-decoration-color: var(--color-dark);
-  transform: translateY(1px); /* moves down 1px, like it's pressed */
+  transform: translateY(1px);
 }
 
-/* Keyboard users see a clear gold frame around the link */
 a:focus-visible {
   outline: 3px solid var(--color-gold);
   outline-offset: 4px;
 }
 
-/* --- Top navigation menu ---
-   Menu links should NOT look like the gold underlined links above,
-   so we undo those styles here and use the template's menu colors. */
 .navmenu a,
 .navmenu a:visited,
 .navmenu a:hover,
@@ -199,24 +141,17 @@ a:focus-visible {
   color: var(--nav-hover-color) !important;
 }
 
-/* Keyboard frame for menu links */
 .navmenu a:focus-visible {
   outline: 3px solid var(--color-gold);
   outline-offset: 4px;
   border-radius: 3px;
 }
 
-/* Hides the template's decorative line next to menu links */
 .navmenu a:before {
   display: none !important;
 }
 
-
-/* ==========================================================================
-   4. PAGE SECTIONS: ABOUT, RESUME, PORTFOLIO
-   ========================================================================== */
-
-/* Space above and below each section (top, sides, bottom) */
+/* 4. About, Resume, Portfolio */
 .about.section,
 .resume.section,
 .portfolio.section {
@@ -230,22 +165,17 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
-/* --- About section --- */
-
-/* The text box next to the photo */
 .about .intro-content {
   padding: 30px 34px;
   border: 1px solid rgba(112, 198, 237, 0.38);
-  border-left: 6px solid var(--color-sky-blue); /* thick accent line on the left */
+  border-left: 6px solid var(--color-sky-blue);
   border-radius: 18px;
   background: rgba(20, 31, 38, 0.78);
-  /* Two shadows, separated by a comma:
-     a hard offset shadow + a soft blurry shadow */
+
   box-shadow: 12px 12px 0 rgba(112, 198, 237, 0.10),
     0 18px 38px rgba(0, 0, 0, 0.22);
 }
 
-/* The frame around the profile photo */
 .about .profile-figure {
   padding: 18px;
   border: 1px solid rgba(155, 220, 255, 0.30);
@@ -259,9 +189,6 @@ a:focus-visible {
   border: 3px solid var(--color-sky-blue);
 }
 
-/* --- Resume section --- */
-
-/* One big box, e.g. "Education" or "Experience" */
 .resume .resume-item {
   margin: 0 10px 36px;
   padding: 28px 28px 8px;
@@ -271,7 +198,6 @@ a:focus-visible {
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.20);
 }
 
-/* The title of that box */
 .resume .resume-item .resume-title {
   margin: 0 0 22px;
   padding: 0 0 18px 12px;
@@ -279,19 +205,16 @@ a:focus-visible {
   border-bottom: 1px solid rgba(112, 198, 237, 0.20);
 }
 
-/* Hides the template's line under the title */
 .resume .resume-item .resume-title::after {
   display: none;
 }
 
-/* The vertical timeline line on the left */
 .resume .resume-item .resume-content {
   margin: 0;
   padding: 4px 0 0 22px;
   border-left: 2px solid rgba(112, 198, 237, 0.38);
 }
 
-/* One entry on the timeline (a job or a school) */
 .resume .resume-item article {
   margin: 0 0 24px;
   padding: 18px 20px;
@@ -305,7 +228,6 @@ a:focus-visible {
   margin-bottom: 16px;
 }
 
-/* The small dot on the timeline line next to each entry */
 .resume .resume-item article::before {
   left: -29px;
   width: 12px;
@@ -314,9 +236,6 @@ a:focus-visible {
   background: var(--color-dark);
 }
 
-/* --- Portfolio section --- */
-
-/* Space between the cards */
 .portfolio .row {
   margin-inline: -10px;
   row-gap: 30px;
@@ -326,10 +245,9 @@ a:focus-visible {
   padding-inline: 10px;
 }
 
-/* One project card */
 .portfolio .card,
 .portfolio .portfolio-card {
-  height: 100%; /* all cards in a row get the same height */
+  height: 100%;
   overflow: hidden;
   border: 1px solid rgba(155, 220, 255, 0.28) !important;
   border-radius: 18px !important;
@@ -340,7 +258,6 @@ a:focus-visible {
     border-color 220ms ease;
 }
 
-/* Card lifts up when the mouse is over it */
 .portfolio .card:hover,
 .portfolio .portfolio-card:hover {
   transform: translateY(-8px);
@@ -353,7 +270,6 @@ a:focus-visible {
   border-bottom: 1px solid rgba(155, 220, 255, 0.20);
 }
 
-/* Text area inside the card */
 .portfolio .card-body,
 .portfolio .portfolio-card .portfolio-info {
   padding: 24px 26px 28px;
@@ -369,9 +285,6 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
-/* --- Smaller screens --- */
-
-/* Tablets and smaller (narrower than 992px) */
 @media (max-width: 991.98px) {
   .about.section,
   .resume.section,
@@ -388,7 +301,6 @@ a:focus-visible {
   }
 }
 
-/* Phones (narrower than 576px) */
 @media (max-width: 575.98px) {
   .about.section,
   .resume.section,
@@ -406,27 +318,20 @@ a:focus-visible {
   }
 }
 
-
-/* ==========================================================================
-   5. BUTTONS
-   Gold buttons with a hard shadow. On hover and click the button moves
-   toward its shadow, so it looks like it is being pressed in.
-   ========================================================================== */
-
-/* Normal button */
+/* 5. Buttons */
 .btn,
 button,
 input[type="button"],
 input[type="submit"],
 [role="button"] {
-  min-height: 44px; /* big enough to tap easily on a phone */
+  min-height: 44px;
   padding: 0.72rem 1.35rem !important;
   border: 2px solid var(--color-gold) !important;
   border-radius: 0.35rem !important;
   background: var(--color-gold) !important;
   color: var(--color-dark) !important;
   box-shadow: 5px 5px 0 var(--color-darkest), 7px 7px 0 rgba(255, 209, 102, 0.45);
-  font-family: var(--default-font); /* buttons don't take the page font by default */
+  font-family: var(--default-font);
   font-weight: 800;
   letter-spacing: 0.055em;
   text-transform: uppercase;
@@ -435,7 +340,6 @@ input[type="submit"],
     background-color 160ms ease, color 160ms ease;
 }
 
-/* Mouse over: colors swap, button moves 2px toward the shadow */
 .btn:hover,
 button:hover,
 input[type="button"]:hover,
@@ -448,19 +352,17 @@ input[type="submit"]:hover,
   text-decoration: none !important;
 }
 
-/* Being clicked: button moves all the way onto its shadow */
 .btn:active,
 button:active,
 input[type="button"]:active,
 input[type="submit"]:active,
 [role="button"]:active {
-  background: #e6b800 !important; /* darker gold */
+  background: #e6b800 !important;
   color: var(--color-dark) !important;
   box-shadow: none;
   transform: translate(7px, 7px);
 }
 
-/* Keyboard frame for buttons */
 .btn:focus-visible,
 button:focus-visible,
 input[type="button"]:focus-visible,
@@ -470,14 +372,7 @@ input[type="submit"]:focus-visible,
   outline-offset: 4px;
 }
 
-
-/* ==========================================================================
-   6. SKILL BARS AND BACK-TO-TOP BUTTON   (Laboratory Work 9)
-   ========================================================================== */
-
-/* --- Skill progress bars --- */
-
-/* The empty bar (the "track") */
+/* 6. LW9: skill bars and back-to-top button */
 .skills .skill-box .progress {
   height: 14px;
   margin-top: 12px;
@@ -485,20 +380,17 @@ input[type="submit"]:focus-visible,
   border: 2px solid var(--color-sky-blue);
   border-radius: 4px;
   background: var(--color-darkest);
-  /* "inset" puts the shadow inside the bar, so it looks sunken */
+
   box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55),
     5px 5px 0 rgba(112, 198, 237, 0.12);
-  transform: skewX(-8deg); /* slight slant */
+  transform: skewX(-8deg);
 }
 
-/* The filled part of the bar */
 .skills .skill-box .progress .progress-bar {
   height: 100%;
   border-right: 3px solid #fff4c7;
   border-radius: 2px;
-  /* Two backgrounds stacked on top of each other:
-     1) diagonal see-through stripes
-     2) a gold-to-blue color fade underneath */
+
   background:
     repeating-linear-gradient(
       135deg,
@@ -508,12 +400,9 @@ input[type="submit"]:focus-visible,
       transparent 10px
     ),
     linear-gradient(90deg, var(--color-gold), var(--color-sky-blue));
-  box-shadow: 0 0 12px rgba(255, 209, 102, 0.55); /* soft glow */
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
 }
 
-/* --- Back-to-top button ---
-   Trick: the box is rotated 45deg to make a diamond,
-   and the arrow icon inside is rotated -45deg back so it stays upright. */
 .scroll-top {
   right: 24px;
   bottom: 24px;
@@ -536,7 +425,6 @@ input[type="submit"]:focus-visible,
   transition: color 180ms ease, transform 180ms ease;
 }
 
-/* Mouse over: colors swap and the diamond pops up a little */
 .scroll-top:hover {
   border-color: var(--color-dark);
   background: var(--color-gold);
@@ -550,13 +438,10 @@ input[type="submit"]:focus-visible,
   transform: rotate(-45deg) translate(-1px, -1px);
 }
 
-/* --- Home page title ---
-   The highlighted word in the big home title is a link, so it would get
-   the gold link styles from section 3. These rules switch them off. */
 .hero .hero-content h1 .highlight,
 .hero .hero-content h1 .highlight:hover,
 .hero .hero-content h1 .highlight:active {
-  color: inherit; /* same color as the rest of the title */
+  color: inherit;
   text-decoration: none;
   background: none;
 }
@@ -566,15 +451,7 @@ input[type="submit"]:focus-visible,
   content: none;
 }
 
-
-/* ==========================================================================
-   7. LISTS
-   ul = bullet list, ol = numbered list.
-   The browser's default bullets/numbers are turned off (list-style: none)
-   and replaced with our own, drawn with ::before.
-   (::before adds an extra decorative piece at the start of an element.)
-   ========================================================================== */
-
+/* 7. Lists */
 .main ul,
 .main ol {
   margin: 1.25rem 0 1.5rem;
@@ -582,11 +459,9 @@ input[type="submit"]:focus-visible,
   list-style: none;
 }
 
-/* Every list item is a small box.
-   The big left padding leaves room for our bullet or number. */
 .main ul > li,
 .main ol > li {
-  position: relative; /* lets the bullet be placed inside this box */
+  position: relative;
   margin: 0.6rem 0;
   padding: 0.75rem 1rem 0.75rem 3.25rem;
   border: 1px solid rgba(112, 198, 237, 0.22);
@@ -596,9 +471,8 @@ input[type="submit"]:focus-visible,
   box-shadow: 5px 5px 0 rgba(112, 198, 237, 0.07);
 }
 
-/* Bullet list: a small gold diamond */
 .main ul > li::before {
-  content: ""; /* empty, we only want the shape */
+  content: "";
   position: absolute;
   left: 1.15rem;
   top: 1.12rem;
@@ -607,13 +481,10 @@ input[type="submit"]:focus-visible,
   border: 3px solid var(--color-gold);
   border-radius: 2px;
   background: var(--color-dark);
-  transform: rotate(45deg); /* a rotated square looks like a diamond */
+  transform: rotate(45deg);
   box-shadow: 3px 3px 0 rgba(112, 198, 237, 0.35);
 }
 
-/* Numbered list: we count the items ourselves with a CSS counter.
-   counter-reset     = start counting from 0
-   counter-increment = add 1 for each item */
 .main ol {
   counter-reset: custom-step;
 }
@@ -624,7 +495,6 @@ input[type="submit"]:focus-visible,
   border-left: 4px solid var(--color-sky-blue);
 }
 
-/* The number itself, shown in a gold circle: 01, 02, 03... */
 .main ol > li::before {
   content: counter(custom-step, decimal-leading-zero);
   position: absolute;
@@ -633,9 +503,9 @@ input[type="submit"]:focus-visible,
   display: grid;
   width: 2.35rem;
   height: 2.35rem;
-  place-items: center; /* puts the number in the middle of the circle */
+  place-items: center;
   border: 2px solid var(--color-gold);
-  border-radius: 50%; /* 50% makes a square into a circle */
+  border-radius: 50%;
   background: var(--color-dark);
   color: var(--color-gold);
   font-family: var(--default-font);
@@ -644,8 +514,6 @@ input[type="submit"]:focus-visible,
   box-shadow: 3px 3px 0 rgba(112, 198, 237, 0.30);
 }
 
-/* --- Lists inside lists ---
-   Inner items are simpler: no box, just a dashed line underneath. */
 .main ul ul,
 .main ol ol,
 .main ul ol,
@@ -669,7 +537,6 @@ input[type="submit"]:focus-visible,
   color: var(--color-pale-blue);
 }
 
-/* Inner bullet list: a simple gold dash instead of a diamond */
 .main ul ul > li::before,
 .main ol ul > li::before {
   content: "-";
@@ -687,7 +554,6 @@ input[type="submit"]:focus-visible,
   box-shadow: none;
 }
 
-/* Inner numbered list: letters a. b. c. with their own counter */
 .main ul ol,
 .main ol ol {
   counter-reset: nested-custom-step;
@@ -715,17 +581,11 @@ input[type="submit"]:focus-visible,
   font-size: 0.85rem;
 }
 
-
-/* ==========================================================================
-   8. TABLES
-   thead = header row, tbody = data rows, th/td = single cells.
-   ========================================================================== */
-
-/* The whole table */
+/* 8. Tables */
 .main table {
   width: 100%;
   margin: 1.5rem 0 2rem;
-  /* "separate" + "overflow: hidden" let the rounded corners work */
+
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
@@ -739,7 +599,6 @@ input[type="submit"]:focus-visible,
   vertical-align: middle;
 }
 
-/* Header row: gold background, dark text */
 .main table thead,
 .main table thead.table-dark {
   background: var(--color-gold);
@@ -765,25 +624,21 @@ input[type="submit"]:focus-visible,
   border-right: 0;
 }
 
-/* Data rows */
 .main table tbody tr {
   background: rgba(20, 31, 38, 0.92);
   transition: background-color 180ms ease, color 180ms ease,
     transform 180ms ease;
 }
 
-/* Every second row is slightly blue (zebra stripes, easier to read) */
 .main table tbody tr:nth-child(even) {
   background: rgba(112, 198, 237, 0.10);
 }
 
-/* Row under the mouse turns gold */
 .main table tbody tr:hover {
   background: rgba(255, 209, 102, 0.16);
   color: #fff4c7;
 }
 
-/* All cells: thin lines on the right and bottom */
 .main table th,
 .main table td {
   padding: 1rem 1.25rem;
@@ -794,7 +649,6 @@ input[type="submit"]:focus-visible,
   vertical-align: middle;
 }
 
-/* No extra line on the far right column or the bottom row */
 .main table th:last-child,
 .main table td:last-child {
   border-right: 0;
@@ -804,22 +658,8 @@ input[type="submit"]:focus-visible,
   border-bottom: 0;
 }
 
-
-/* ==========================================================================
-   9. LEARNING PROGRESS MODULE   (Laboratory Work 10 - mandatory task)
-   Grouped by the task numbers in the assignment:
-     Task 1  - new section (spacing)
-     Task 2  - Skill Kanban board: categories and skill cards
-     Task 3  - XP, level and rank area
-     Task 4  - XP progress bar
-     Task 5  - statistics area
-     Task 6  - layout with Grid/Flexbox + smaller screens
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   TASK 1 - New section on the site
-   (The "Progress" link is in the navigation menu of every HTML page.)
-   -------------------------------------------------------------------------- */
+/* 9. LW10: learning progress module */
+/* Task 1: section */
 .learning-progress.section {
   padding: 88px 0 96px;
 }
@@ -828,19 +668,9 @@ input[type="submit"]:focus-visible,
   padding-bottom: 36px;
 }
 
-
-/* --------------------------------------------------------------------------
-   TASK 2 - Skill Kanban board
-   Three columns (categories): Planned, In Progress, Completed.
-   Each skill card shows: name | status | XP.
-   -------------------------------------------------------------------------- */
-
-/* 2.1 One category column.
-   Each category type gets its own color, saved in --state-color.
-   The top border of the column and the left border of each card use it,
-   so to change a category's color you only edit one line. */
+/* Task 2: skill board */
 .progress-category {
-  --state-color: var(--color-sky-blue); /* default color */
+  --state-color: var(--color-sky-blue);
   height: 100%;
   padding: 24px;
   border: 1px solid rgba(155, 220, 255, 0.24);
@@ -862,7 +692,6 @@ input[type="submit"]:focus-visible,
   --state-color: var(--color-green);
 }
 
-/* 2.2 Column header: title on the left, "3 skills" on the right */
 .category-heading {
   display: flex;
   align-items: center;
@@ -878,7 +707,6 @@ input[type="submit"]:focus-visible,
   font-size: 1.25rem !important;
 }
 
-/* The icon before the title */
 .category-heading h3 i {
   margin-right: 5px;
   color: var(--color-gold);
@@ -891,28 +719,24 @@ input[type="submit"]:focus-visible,
 .category-heading > span {
   color: var(--color-pale-blue);
   font-size: 0.8rem;
-  white-space: nowrap; /* never break this text onto two lines */
+  white-space: nowrap;
 }
 
-/* 2.3 The list of skill cards.
-   !important is needed here because section 7 styles every list
-   on the page, and these lists should look different. */
 .skill-xp-list {
   margin: 12px 0 8px !important;
   padding: 0 !important;
   list-style: none !important;
 }
 
-/* 2.4 One skill card: name on the left, status and XP on the right */
 .skill-xp-list li {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   margin: 0 0 10px !important;
   padding: 12px !important;
   border: 1px solid rgba(155, 220, 255, 0.2) !important;
-  /* Colored left line. If the column has no --state-color, sky blue is used. */
   border-left: 4px solid var(--state-color, var(--color-sky-blue)) !important;
   border-radius: 10px !important;
   background: rgba(11, 20, 25, 0.72) !important;
@@ -923,8 +747,6 @@ input[type="submit"]:focus-visible,
     box-shadow 160ms ease;
 }
 
-/* Mouse over: the card lifts up and its border gets brighter.
-   We change top, right and bottom only, so the colored left line stays. */
 .skill-xp-list li:hover {
   transform: translateY(-2px);
   border-top-color: rgba(155, 220, 255, 0.55) !important;
@@ -933,60 +755,64 @@ input[type="submit"]:focus-visible,
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24) !important;
 }
 
-/* Removes the diamond bullet from section 7 */
 .skill-xp-list li::before {
   content: none !important;
 }
 
-/* No gap after the last card */
 .skill-xp-list li:last-child {
   margin-bottom: 0 !important;
 }
 
-/* Card part 1: skill name (takes all the free space) */
 .skill-xp-list .skill-name {
   flex: 1;
   min-width: 0;
 }
 
-/* Card part 2: small rounded status label */
-.skill-xp-list .status {
-  flex-shrink: 0; /* never squeeze the label */
-  padding: 3px 8px;
+.skill-xp-list .status-select {
+  flex-basis: 100%;
+  padding: 4px 8px;
   border: 1px solid rgba(155, 220, 255, 0.4);
-  border-radius: 999px;
+  border-radius: 6px;
+  background: var(--color-darkest);
   color: var(--color-pale-blue);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
+  color-scheme: dark;
+  cursor: pointer;
 }
 
-/* Status label colors for each category */
-.progress-category.planned .status {
-  background: rgba(155, 220, 255, 0.1);
+.skill-xp-list .status-select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
-.progress-category.in-progress .status {
+.progress-category.in-progress .status-select {
   border-color: rgba(255, 209, 102, 0.55);
-  background: rgba(255, 209, 102, 0.1);
   color: #ffe09a;
 }
 
-.progress-category.completed .status {
+.progress-category.completed .status-select {
   border-color: rgba(117, 214, 160, 0.55);
-  background: rgba(117, 214, 160, 0.1);
   color: #9ce8b9;
 }
 
-/* Card part 3: XP value in gold (also used in the column total) */
+.skill-xp-list:empty::after {
+  content: "No skills here yet";
+  display: block;
+  padding: 12px;
+  border: 1px dashed rgba(155, 220, 255, 0.3);
+  border-radius: 10px;
+  color: var(--color-pale-blue);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .skill-xp-list strong,
 .category-total strong {
   color: var(--color-gold);
   white-space: nowrap;
 }
 
-/* 2.5 "Total XP" line at the bottom of each column */
 .category-total {
   display: flex;
   justify-content: space-between;
@@ -997,12 +823,7 @@ input[type="submit"]:focus-visible,
   font-size: 0.9rem;
 }
 
-
-/* --------------------------------------------------------------------------
-   Overview box - holds Tasks 3, 4 and 5 side by side.
-   A grid with 3 columns; "fr" means "a share of the free space",
-   so the middle column (1.15fr) is a little wider than the others.
-   -------------------------------------------------------------------------- */
+/* Tasks 3-5: overview box */
 .progress-overview {
   display: grid;
   grid-template-columns: 1fr 1.15fr 0.9fr;
@@ -1016,11 +837,7 @@ input[type="submit"]:focus-visible,
   box-shadow: 10px 10px 0 rgba(112, 198, 237, 0.1);
 }
 
-
-/* --------------------------------------------------------------------------
-   TASK 3 - XP, level and rank area   (overview column 1)
-   Shows "Level 3 Specialist" and how much XP is needed for Level 4.
-   -------------------------------------------------------------------------- */
+/* Task 3: level and rank */
 .progress-eyebrow {
   color: var(--color-gold);
   font-size: 0.8rem;
@@ -1035,7 +852,7 @@ input[type="submit"]:focus-visible,
   font-size: 1.6rem !important;
 }
 
-.progress-rank h3 span {
+.progress-rank h3 .rank-name {
   display: block;
   color: var(--color-light-blue);
   font-size: 1.15rem;
@@ -1047,11 +864,7 @@ input[type="submit"]:focus-visible,
   font-size: 0.95rem;
 }
 
-
-/* --------------------------------------------------------------------------
-   TASK 4 - XP progress bar   (overview column 2)
-   Dark track = remaining XP, colored fill = earned XP.
-   -------------------------------------------------------------------------- */
+/* Task 4: XP progress bar */
 .xp-label {
   display: flex;
   align-items: baseline;
@@ -1070,7 +883,6 @@ input[type="submit"]:focus-visible,
   font-size: 0.9rem;
 }
 
-/* The empty bar */
 .xp-track {
   height: 16px;
   overflow: hidden;
@@ -1079,30 +891,21 @@ input[type="submit"]:focus-visible,
   background: var(--color-darkest);
 }
 
-
 .xp-track span {
   display: block;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--color-sky-blue), var(--color-gold));
+  transition: width 400ms ease;
 }
 
-/* Small text under the bar */
 .progress-xp > p {
   margin: 9px 0 0;
   color: var(--color-text);
   font-size: 0.85rem;
 }
 
-.progress-xp > p span {
-  padding: 0 4px;
-  color: var(--color-gold);
-}
-
-
-/* --------------------------------------------------------------------------
-   TASK 5 - Statistics area
-   -------------------------------------------------------------------------- */
+/* Task 5: statistics */
 .progress-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1117,26 +920,17 @@ input[type="submit"]:focus-visible,
   border-left: 1px solid rgba(155, 220, 255, 0.25);
 }
 
-
 .progress-stats strong {
   color: var(--color-light-blue);
   font-size: 1.45rem;
 }
 
-/* The label under the number */
 .progress-stats span {
   color: var(--color-text);
   font-size: 0.75rem;
 }
 
-
-/* --------------------------------------------------------------------------
-   TASK 6 - Layout on smaller screens
-   (Grid is used for the overview and stats, Flexbox for the cards and
-   headers, and a Bootstrap row for the 3 board columns.)
-   -------------------------------------------------------------------------- */
-
-/* Tablets: overview becomes 2 columns, stats move to their own full row */
+/* Task 6: responsive layout */
 @media (max-width: 991.98px) {
   .progress-overview {
     grid-template-columns: 1fr 1fr;
@@ -1147,7 +941,6 @@ input[type="submit"]:focus-visible,
   }
 }
 
-/* for phones */
 @media (max-width: 575.98px) {
   .learning-progress.section {
     padding: 52px 0 60px;
@@ -1168,8 +961,7 @@ input[type="submit"]:focus-visible,
   }
 }
 
-
-
+/* 10. LW10 complementary: animated gradient (Services) */
 .services.section {
   position: relative;
   isolation: isolate;
@@ -1187,14 +979,11 @@ input[type="submit"]:focus-visible,
   animation: services-gradient-shift 16s ease-in-out infinite alternate;
 }
 
-/* Keep the real content above the glow */
 .services.section > .container {
   position: relative;
   z-index: 1;
 }
 
-/* @keyframes describes an animation: where it starts ("from")
-   and where it ends ("to"). The browser fills in the steps between. */
 @keyframes services-gradient-shift {
   from {
     background-position: 0% 50%;
@@ -1205,13 +994,7 @@ input[type="submit"]:focus-visible,
   }
 }
 
-
-/* --------------------------------------------------------------------------
-   COMPLEMENTARY TASK 2 - Animated CSS shapes in About
-   Shape 1: blue circle (::before)
-   Shape 2: gold rounded square (::after)
-   Both float and rotate slowly.
-   -------------------------------------------------------------------------- */
+/* Animated shapes (About) */
 .about.section {
   position: relative;
   isolation: isolate;
@@ -1228,16 +1011,14 @@ input[type="submit"]:focus-visible,
   animation: about-shape-drift 12s ease-in-out infinite alternate;
 }
 
-
 .about.section::before {
   top: 16%;
   left: -48px;
   width: 148px;
   height: 148px;
-  border-radius: 50%; /*  makes a square a circle */
+  border-radius: 50%;
   background: rgba(112, 198, 237, 0.045);
 }
-
 
 .about.section::after {
   right: 4%;
@@ -1250,13 +1031,11 @@ input[type="submit"]:focus-visible,
   animation-delay: -5s;
 }
 
-
 .about.section > .container {
   position: relative;
   z-index: 1;
 }
 
-/*right and up */
 @keyframes about-shape-drift {
   from {
     transform: translate3d(0, 0, 0) rotate(0deg);
@@ -1267,7 +1046,7 @@ input[type="submit"]:focus-visible,
   }
 }
 
-
+/* 11. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .about.section::before,
   .about.section::after,
@@ -1280,4 +1059,136 @@ input[type="submit"]:focus-visible,
   .skill-xp-list li:hover {
     transform: none;
   }
+}
+
+/* 12. Contact form */
+.contact .contact-form .form-label {
+  margin-bottom: 0.4rem;
+  color: var(--color-pale-blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.contact .contact-form .form-control {
+  border-color: rgba(155, 220, 255, 0.24);
+  background-color: rgba(11, 20, 25, 0.45);
+  color-scheme: dark;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.contact .contact-form .form-control:hover {
+  border-color: rgba(155, 220, 255, 0.45);
+}
+
+.contact .contact-form .form-control:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.2);
+}
+
+.contact .rating-questions {
+  padding: 18px 20px 22px;
+  border: 1px solid rgba(155, 220, 255, 0.24);
+  border-left: 4px solid var(--color-gold);
+  border-radius: 12px;
+  background: rgba(20, 31, 38, 0.6);
+}
+
+.contact .rating-questions legend {
+  margin-bottom: 12px;
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .contact .rating-item .form-label {
+    min-height: 3em;
+  }
+}
+
+.contact .form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.contact .form-buttons .btn {
+  min-width: 160px;
+  justify-content: center;
+}
+
+.contact .contact-form .btn-clear {
+  background: transparent !important;
+  color: var(--color-gold) !important;
+}
+
+.contact .contact-form .btn-clear:hover {
+  background: var(--color-gold) !important;
+  color: var(--color-dark) !important;
+}
+
+.contact .form-result {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid rgba(155, 220, 255, 0.24);
+  border-left: 4px solid var(--color-green);
+  border-radius: 12px;
+  background: rgba(11, 20, 25, 0.45);
+}
+
+.contact .form-result h4 {
+  margin-bottom: 12px;
+  font-size: 1.2rem !important;
+}
+
+.contact .contact-form .form-result p {
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(155, 220, 255, 0.18);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.contact .contact-form .form-result p:last-child {
+  border-bottom: 0;
+}
+
+.contact .form-result strong {
+  color: var(--color-gold);
+}
+
+.contact .form-result-average {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 209, 102, 0.12);
+  color: var(--color-gold);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.btn:disabled,
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.contact .contact-form .form-control.is-invalid {
+  border-color: #ff7b7b;
+}
+
+.contact .contact-form .form-control.is-invalid:focus {
+  border-color: #ff7b7b;
+  box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.2);
+}
+
+.contact .invalid-feedback {
+  margin-top: 6px;
+  color: #ff9b9b;
+  font-size: 0.85rem;
 }
